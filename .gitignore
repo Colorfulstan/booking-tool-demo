@@ -1,0 +1,8 @@
+CLAUDE.local.md
+node_modules/
+.nuxt/
+.output/
+dist/
+.env
+.env.*
+!.env.example
