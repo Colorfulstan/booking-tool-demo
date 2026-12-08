@@ -45,10 +45,12 @@ When the ADR is one of these, add the checks as extra criteria with the same thr
 
 - **AI assistance in this project** (Phase 1): the three options (a model only tutors; by hand first, then generated; a model writes and the author reviews), the rule from "Who writes the code" in the plan, and the two points at which it is revisited.
 - **Nuxt 4 for the booking tool** (Phase 1): the triggers to revisit Nuxt 4 and TypeScript 6.0 are named.
-- **Host and identity provider** (Phase 1): EU region, monthly cost, room for API, Postgres and identity provider, support for server-side rendering, prerendering and ISR, Sentry's EU region, same identity provider in every environment. All named in the plan.
+- **Netlify as demo host** (Phase 1): what the walking skeleton and Phases 2–4 need from a host (server-side rendering, prerendering, ISR), the condition that no personal data passes through server-side rendering on a host without an EU region, and the production host ADR in Phase 5 as the revisit trigger.
 - **Accessibility target** (Phase 2): the target level, how it is checked in CI, what automated checks cannot catch, the BFSG note.
 - **REST + OpenAPI** (Phase 3): GraphQL, tRPC and a BFF appear as considered options, and the call path is decided: the browser calls the API directly, or through the Nuxt server.
+- **Identity provider** (Phase 3): self-hosted providers, hosted providers and an auth library inside the app appear as considered options; the chosen one runs in Docker Compose, so the same one runs in every environment; how its configuration is imported.
 - **Sessions vs JWT and the token flow** (Phase 4): who holds the tokens between Nuxt server and NestJS; CSRF and CORS consequences of that choice; consistent with the call path from the Phase 3 ADR.
+- **Production host** (Phase 5): EU region, monthly cost, ops effort, room for web, API, Postgres and the identity provider, Nuxt rendering support and what changes against the demo host, Sentry's EU region.
 
 The plan is in the vault folder named in `CLAUDE.local.md`. Read the matching phase note there before checking.
 

@@ -6,7 +6,7 @@ It is built phase by phase along a 12-month frontend-architect → fullstack lea
 ## Stack
 
 Nuxt 4, TypeScript (strict), NestJS, PostgreSQL, Docker Compose, GitHub Actions.
-Host and identity provider are decided in an ADR during Phase 1.
+Hosting is decided in steps, one ADR each: a demo host for the frontend in Phase 1, the identity provider in Phase 3, the production host in Phase 5.
 
 ## Layout
 
@@ -17,6 +17,6 @@ Host and identity provider are decided in an ADR during Phase 1.
 
 ## Working rules
 
-- Draft an ADR when a decision is made; add the consequences after it is built.
+- Start an ADR with status `proposed` when a decision comes up (context, options, criteria); write the decision and set it to `accepted` when decided; add the consequences after it is built.
 - The README links to every ADR and diagram; keep it current at the end of each phase.
 - Architecture artifacts and milestones are reviewed with `/review` (`.claude/skills/review/SKILL.md`, rubrics in `docs/reviews/rubrics/`). Review files are private and never go into this repository.
