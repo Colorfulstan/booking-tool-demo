@@ -13,18 +13,6 @@
   "htmlWhitespaceSensitivity": "ignore",
   "overrides": [
     {
-      "files": "*.vue",
-      "options": {
-        "parser": "vue"
-      }
-    },
-    {
-      "files": ["*.ts", "*.tsx"],
-      "options": {
-        "parser": "typescript"
-      }
-    },
-    {
       "files": "*.json",
       "options": {
         "printWidth": 80

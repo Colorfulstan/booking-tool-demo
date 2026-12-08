@@ -1,0 +1,10 @@
+# Dependencies
+node_modules
+
+# Logs
+*.log
+
+# Lock files — let package manager handle formatting
+pnpm-lock.yaml
+yarn.lock
+package-lock.json

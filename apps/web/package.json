@@ -1,14 +1,10 @@
 {
-  "name": "nuxt-feature-starter",
-  "description": "A clean and organized Nuxt starter template with feature-based architecture.",
-  "author": "Oraz Chollayev",
+  "name": "@booking/web",
+  "description": "A booking Tool",
+  "author": "Jonas Krispin",
   "license": "MIT",
   "type": "module",
   "private": true,
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/orazchollaev/nuxt-feature-starter"
-  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -19,8 +15,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "husky"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@nuxt/icon": "^2.5.1",
@@ -35,17 +30,11 @@
     "vue-shortcut-manager": "^1.0.8"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
     "@iconify-json/ph": "^1.2.2",
     "@nuxt/eslint": "^1.17.0",
     "@types/node": "^26.6.5",
     "eslint": "^10.13.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.7",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "prettier": "^3.9.10",
+    "prettier": "catalog:",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.13"
   },
