@@ -1,0 +1,35 @@
+name: Run Unit Tests and Lint Files
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      upload-dist:
+        type: boolean
+        default: false
+jobs:
+  test_and_lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install
+      - run: pnpm --filter @booking/web lint
+      - run: pnpm --filter @booking/web build
+        env:
+          NITRO_PRESET: netlify # TODO: remove when changing host
+      # TODO: add when tests are added
+      # - run: pnpm --filter @booking/web test
+      - if: inputs.upload-dist
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-dist
+          path: |
+            apps/web/dist
+            apps/web/.netlify
+          include-hidden-files: true
+          retention-days: 1
