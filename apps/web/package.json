@@ -13,6 +13,7 @@
     "postinstall": "nuxt prepare",
     "create:feature": "node config/scripts/create-feature.mjs",
     "lint": "eslint .",
+    "test": "",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

@@ -1,0 +1,32 @@
+name: Deploy to netlify
+on:
+  push:
+    branches: [main]
+jobs:
+  test_and_lint:
+    # trigger workflow_call
+    uses: ./.github/workflows/frontend-test.yml
+    with:
+      upload-dist: true
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [test_and_lint]
+    concurrency:
+      group: netlify-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          path: apps/web
+          name: frontend-dist
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: deploy to netlify
+        run: pnpm --package=netlify-cli@27 dlx netlify deploy --prod --dir=apps/web/dist --functions=apps/web/.netlify/functions-internal --no-build
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_APP_ID }}
