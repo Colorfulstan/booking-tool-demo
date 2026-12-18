@@ -37,3 +37,5 @@ In the context of looking for a host for the frontend, facing the decision betwe
 ## Consequences after building
 
 <!--Leave empty until it is built. Then: what happened, compared with "Consequences" above.-->
+
+- Decided to go with the github Actions route in [ADR 0003](./0003-deploy-through-github-actions.md)
