@@ -1,5 +1,5 @@
 {
-  "name": "@booking",
+  "name": "booking-tool-demo",
   "private": true,
   "packageManager": "pnpm@12.9.1",
   "engines": {
@@ -17,7 +17,7 @@
     "prettier": "catalog:"
   },
   "lint-staged": {
-    "*.{js,ts,json,md}": [
+    "*.{js,ts,json,md,yml}": [
       "prettier --write"
     ]
   }
