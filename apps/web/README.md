@@ -1,12 +1,12 @@
-# Nuxt Feature Starter
+# Booking Demo Nuxt Frontend
 
-A Nuxt 4 template organized by **feature** instead of file type. Each feature owns its components, composables, stores, pages, types, and translations — keeping large projects clean and maintainable.
-
-→ **[Live Demo](https://nuxt-feature-starter.vercel.app)**
+A Nuxt 4 frontend organized by **feature** instead of file type.
 
 ---
 
 ## Structure
+
+Each feature owns its components, composables, stores, pages, types, and translations.
 
 All features live under `app/features/`. Each one is a self-contained module with its own folders:
 
@@ -32,8 +32,25 @@ pnpm build
 Scaffold a new feature:
 
 ```bash
-npm run create:feature <name>
+pnpm create:feature <name>
 ```
+
+---
+
+## Feature Boundaries
+
+Each Feature gets a folder in `app/features`. Slice them by rough Domain, not too thinly.
+
+### Boundary Rules
+
+- No Cross-feature imports: Features should not directly import from each other. If they must interact, go through the public interface (`index.ts`).
+- Enforce a public API per feature: Expose only what other parts of the app are allowed to use via an entry file (`index.ts`).
+- Keep `shared/` strict: Only truly reusable, feature agnostic code belongs here. Logic that serves only one feature belongs in the features' folder. Extract only when real duplication shows up.
+- One-way dependencies: Higher layers (`app`) can depend on `features` and `shared`, `features` can depend on `shared`
+
+TODO: enforce boundaries with tooling (https://www.npmjs.com/package/eslint-plugin-boundaries)
+
+- Prevent deep imports (only index.ts within a feature folder)
 
 ---
 
@@ -43,18 +60,12 @@ MIT
 
 ---
 
-## Feature Boundaries
+## Starter Credits
 
-Each Feature gets a folder in `app/features`. Slice them by rough Domain, not too thinly.
+Project setup is based on [nuxt-feature-starter](https://github.com/orazchollaev/nuxt-feature-starter).
 
+Changes to the original setup:
 
-### Boundary Rules
+- TODO: add changes made here
 
-- No Cross-feature imports: Features should not directly import from each other. If they must interact, go through the public interface (`index.ts`).
-- Enforce a public API per feature: Expose only what other parts of the app are allowed to use via an entry file (`index.ts`).
-- Keep `shared/` strict: Only truly reusable, feature agnostic code belongs here. Logic that serves only one feature belongs in the features' folder. Extract only when real duplication shows up.
-- One-way dependencies: Higher layers (`app`) can depend on `features` and `shared`, `features` can depend on `shared`
-
-
-TODO: enforce boundaries with tooling (https://www.npmjs.com/package/eslint-plugin-boundaries)
-- Prevent deep imports (only index.ts within a feature folder)
+---
