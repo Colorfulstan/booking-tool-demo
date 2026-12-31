@@ -2,9 +2,6 @@ import {
   featureBasedPagesHook,
   getFeaturePagesWatchPaths,
   getFeatureComponentsWatchPaths,
-  getFeatureImportsWatchPaths,
-  setupFeatureComponents,
-  setupFeatureImports,
   setupFeatureI18n,
   getFeatureI18nWatchPaths,
 } from "./config/hooks/index"
@@ -21,14 +18,6 @@ export default defineNuxtConfig({
   modules: [
     function featureI18nModule(_options, nuxt) {
       setupFeatureI18n(nuxt)
-    },
-
-    function featureComponentsModule(_options, nuxt) {
-      setupFeatureComponents(nuxt)
-    },
-
-    function featureImportsModule(_options, nuxt) {
-      setupFeatureImports(nuxt)
     },
 
     "@nuxtjs/i18n",
@@ -72,7 +61,6 @@ export default defineNuxtConfig({
   watch: [
     ...getFeaturePagesWatchPaths(),
     ...getFeatureComponentsWatchPaths(),
-    ...getFeatureImportsWatchPaths(),
     ...getFeatureI18nWatchPaths(),
   ],
 

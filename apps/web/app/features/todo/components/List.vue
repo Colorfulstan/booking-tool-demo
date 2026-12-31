@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { Todo } from "../types/todo.type"
+import FTodoItem from "./Item.vue"
+import FTodoEmpty from "./Empty.vue"
 
 interface Props {
   todos: Todo[]

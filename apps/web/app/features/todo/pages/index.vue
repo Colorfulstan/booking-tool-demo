@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { TodoFilterItem, TodoFilterType } from "../types/todo.type"
+import { useTodoStore } from "../stores/todos.ts"
+import FTodoForm from "../components/Form.vue"
+import FTodoList from "../components/List.vue"
 
 useSeoMeta({
   title: "Nuxt 4 Feature-Based Starter",
