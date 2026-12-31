@@ -10,14 +10,15 @@ Each feature owns its components, composables, stores, pages, types, and transla
 
 All features live under `app/features/`. Each one is a self-contained module with its own folders:
 
-| Folder         | Description                                       |
-| -------------- | ------------------------------------------------- |
-| `components/`  | Vue components, auto-imported with feature prefix |
-| `composables/` | Composables, auto-imported globally               |
-| `stores/`      | Pinia stores, auto-imported globally              |
-| `types/`       | TypeScript types, manual import only              |
-| `pages/`       | File-based routing per feature                    |
-| `locales/`     | i18n translation files, auto-namespaced           |
+| Folder         | Description                             |
+| -------------- | --------------------------------------- |
+| `components/`  | Vue components                          |
+| `composables/` | Composables                             |
+| `stores/`      | Pinia stores                            |
+| `types/`       | TypeScript types                        |
+| `pages/`       | File-based routing per feature          |
+| `locales/`     | i18n translation files, auto-namespaced |
+| `index.ts`     | shared API of a feature for outside use |
 
 ---
 
@@ -40,17 +41,18 @@ pnpm create:feature <name>
 ## Feature Boundaries
 
 Each Feature gets a folder in `app/features`. Slice them by rough Domain, not too thinly.
+Shared Code goes into the `app` Folder structure according to Nuxt conventions.
+`components`, `utilities` and `composables` are auto-imported through Nuxt.
 
 ### Boundary Rules
 
 - No Cross-feature imports: Features should not directly import from each other. If they must interact, go through the public interface (`index.ts`).
 - Enforce a public API per feature: Expose only what other parts of the app are allowed to use via an entry file (`index.ts`).
-- Keep `shared/` strict: Only truly reusable, feature agnostic code belongs here. Logic that serves only one feature belongs in the features' folder. Extract only when real duplication shows up.
+- Keep root-folders strict: Only truly reusable, feature agnostic code belongs here. Logic that serves only one feature belongs in the features' folder. Extract only when real duplication shows up.
 - One-way dependencies: Higher layers (`app`) can depend on `features` and `shared`, `features` can depend on `shared`
 
-TODO: enforce boundaries with tooling (https://www.npmjs.com/package/eslint-plugin-boundaries)
-
-- Prevent deep imports (only index.ts within a feature folder)
+Boundary rules are enforced using `eslint-plugin-boundaries`. Shared components within app are implicitely allowed everywhere
+through the nuxt auto-import setup.
 
 ---
 
