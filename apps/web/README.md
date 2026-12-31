@@ -68,6 +68,11 @@ Project setup is based on [nuxt-feature-starter](https://github.com/orazchollaev
 
 Changes to the original setup:
 
+- Removed auto-import of the features folders code to enforce boundary rules using `eslint-plugin-boundaries`
+- removed `imports.hooks.ts` and `components.hooks.ts`
+- removed the `watch` paths from `nuxt.config.ts`: Nuxt compares strings exactly, so the globs never matched
+- Changed imports within the `create:feature` template to explicite imports
+
 - TODO: add changes made here
 
 ---
