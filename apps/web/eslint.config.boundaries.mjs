@@ -19,6 +19,7 @@ export default {
       { type: "featureStore", pattern: "app/features/*/stores", capture: ["feature"] },
       { type: "featureType", pattern: "app/features/*/types", capture: ["feature"] },
       { type: "feature", pattern: "app/features/*", capture: ["feature"] },
+      { type: "app", pattern: "app" },
 
       //   { type: "component", pattern: "components/*/*" },
       //   { type: "module", pattern: "modules/*" },
@@ -53,6 +54,14 @@ export default {
             allow: {
               to: {
                 file: { categories: "featureIndex" },
+              },
+            },
+          },
+          {
+            // code outside of features is allowed everywhere
+            allow: {
+              to: {
+                element: { type: "app" },
               },
             },
           },
