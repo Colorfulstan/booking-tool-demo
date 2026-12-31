@@ -9,7 +9,7 @@ Deferred work. Each entry has a trigger: check it when that happens.
 - **What:**
   - [ ] Replace `t()` / `useI18n()` in `apps/web/app` with plain text, including `Header.vue`, `Footer.vue` and `error.vue`
   - [ ] Remove the language switch in `Header.vue`
-  - [ ] Remove `@nuxtjs/i18n` and its config, watch paths and module in `nuxt.config.ts`
+  - [ ] Remove `@nuxtjs/i18n` and its config and module in `nuxt.config.ts`
   - [ ] Delete `apps/web/i18n/`, `config/hooks/i18n.hooks.ts` (and its export) and the features' `locales/` folders
   - [ ] Remove `--with-i18n` from `create-feature.mjs`
   - [ ] Remove `featureLocales` from `eslint.config.boundaries.mjs`

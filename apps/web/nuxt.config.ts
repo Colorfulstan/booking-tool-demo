@@ -1,10 +1,4 @@
-import {
-  featureBasedPagesHook,
-  getFeaturePagesWatchPaths,
-  getFeatureComponentsWatchPaths,
-  setupFeatureI18n,
-  getFeatureI18nWatchPaths,
-} from "./config/hooks/index"
+import { featureBasedPagesHook, setupFeatureI18n } from "./config/hooks/index"
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
@@ -57,12 +51,6 @@ export default defineNuxtConfig({
   },
 
   css: ["~/assets/index.css"],
-
-  watch: [
-    ...getFeaturePagesWatchPaths(),
-    ...getFeatureComponentsWatchPaths(),
-    ...getFeatureI18nWatchPaths(),
-  ],
 
   hooks: {
     "pages:extend": featureBasedPagesHook,

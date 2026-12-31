@@ -54,37 +54,6 @@ function scanFeatureLocales(): FeatureLocale[] {
 }
 
 /**
- * Returns watch paths for all feature locale directories.
- * Enables HMR when new locale files are added/removed.
- */
-export function getFeatureI18nWatchPaths(): string[] {
-  const featuresDir = resolve(FEATURES_DIR)
-  const watchPaths: string[] = []
-
-  if (!existsSync(featuresDir)) return watchPaths
-
-  try {
-    const features = readdirSync(featuresDir)
-
-    for (const feature of features) {
-      const featureDir = resolve(featuresDir, feature)
-      if (!statSync(featureDir).isDirectory()) continue
-
-      const localesDir = resolve(featureDir, "locales")
-      if (!existsSync(localesDir)) continue
-
-      watchPaths.push(`${localesDir}/**/*.ts`)
-    }
-
-    watchPaths.push(`${featuresDir}/*/locales/**/*.ts`)
-  } catch (error) {
-    console.error("[feature-i18n] Failed to get watch paths:", error)
-  }
-
-  return watchPaths
-}
-
-/**
  * Registers feature-based i18n locales into @nuxtjs/i18n.
  *
  * Each feature locale file must export a namespaced object:

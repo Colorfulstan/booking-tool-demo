@@ -56,33 +56,3 @@ export const featureBasedPagesHook = async (pages: NuxtPage[]) => {
   const featurePages = scanFeaturePages()
   pages.push(...featurePages)
 }
-
-export function getFeaturePagesWatchPaths(): string[] {
-  const featuresDir = resolve(FEATURES_DIR)
-  const watchPaths: string[] = []
-
-  if (!existsSync(featuresDir)) {
-    console.warn("Features directory not found:", featuresDir)
-    return watchPaths
-  }
-
-  try {
-    const features = readdirSync(featuresDir)
-
-    for (const feature of features) {
-      const featureDir = resolve(featuresDir, feature)
-      if (!statSync(featureDir).isDirectory()) continue
-
-      const pagesDir = resolve(featureDir, "pages")
-      if (!existsSync(pagesDir)) continue
-
-      watchPaths.push(`${pagesDir}/**/*.vue`)
-    }
-
-    watchPaths.push(`${featuresDir}/*/pages/**/*.vue`)
-  } catch (error) {
-    console.error("Failed to get feature pages watch paths:", error)
-  }
-
-  return watchPaths
-}
