@@ -19,6 +19,7 @@ jobs:
           cache: pnpm
       - run: pnpm install
       - run: pnpm --filter @booking/web lint
+      - run: pnpm --filter @booking/web typecheck
       - run: pnpm --filter @booking/web build
         env:
           NITRO_PRESET: netlify # TODO: remove when changing host

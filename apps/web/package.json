@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test": "",
     "lint:fix": "eslint . --fix",
+    "typecheck": "vue-tsc -b --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -40,7 +41,7 @@
     "pathe": "^2.0.3",
     "prettier": "catalog:",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.13"
+    "vue-tsc": "^3.4.5"
   },
   "lint-staged": {
     "*.{js,ts,vue}": [

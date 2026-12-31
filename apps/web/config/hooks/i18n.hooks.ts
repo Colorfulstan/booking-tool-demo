@@ -95,7 +95,8 @@ export function setupFeatureI18n(nuxt: Nuxt): void {
     )
 
     for (const [featureName, locales] of Object.entries(byFeature)) {
-      const { localesDir } = locales[0]
+      const localesDir = locales[0]?.localesDir
+      if (!localesDir) continue
 
       const seen = new Set<string>()
       const localeEntries: { code: string; file: string }[] = []
