@@ -31,7 +31,7 @@ if (!featureName) {
   console.error("Usage: npm run create:feature <featureName> [flags]\n")
   console.error("Flags:")
   console.error("  --with-store      Include Pinia store")
-  console.error("  --with-i18n       Include locale files (tr / en)")
+  console.error("  --with-i18n       Include locale files (en / fr)")
   console.error("  --no-page         Skip pages/index.vue")
   console.error("  --no-component    Skip components/Empty.vue")
   console.error("  --all             Enable all optional flags")
@@ -67,7 +67,7 @@ const files = {}
 
 // ── Types (always) ──────────────────────────────────────────────────────────
 files["types/index.ts"] = `// ${C} — Types
-// Import explicitly: import type { ${C} } from '~/features/${featureName}/types'
+// Import within the feature: import type { ${C} } from '../types'
 
 export interface ${C} {
   id: string;
@@ -76,10 +76,16 @@ export interface ${C} {
 }
 `
 
+// ── Public API (always) ─────────────────────────────────────────────────────
+files["index.ts"] = `// ${C} — Public API
+// The only file that code outside this feature may import from.
+// Example: export { use${C} } from './composables/use${C}';
+export {};
+`
+
 // ── Composable (always) ─────────────────────────────────────────────────────
 files[`composables/use${C}.ts`] = `import type { ${C} } from '../types';
 
-// Auto-imported globally — no import needed in .vue files
 export const use${C} = () => {
   const items = ref<${C}[]>([]);
   const loading = ref(false);
@@ -107,7 +113,6 @@ export const use${C} = () => {
 if (flags.withStore) {
   files[`stores/${featureName}.store.ts`] = `import type { ${C} } from '../types';
 
-// Auto-imported globally — no import needed in .vue files
 export const use${C}Store = defineStore('${featureName}', () => {
   const items = ref<${C}[]>([]);
   const loading = ref(false);
@@ -134,11 +139,7 @@ export const use${C}Store = defineStore('${featureName}', () => {
 
 // ── Component (--no-component to skip) ──────────────────────────────────────
 if (flags.withComponent) {
-  files["components/Empty.vue"] = `<script setup lang="ts">
-// Auto-imported as <f-${featureName}-empty />
-</script>
-
-<template>
+  files["components/Empty.vue"] = `<template>
   <div class="${featureName}-empty">
     <slot>No ${featureName} items found.</slot>
   </div>
@@ -157,9 +158,9 @@ if (flags.withComponent) {
 
 // ── i18n locale files (--with-i18n) ─────────────────────────────────────────
 if (flags.withI18n) {
-  files["locales/tr.ts"] = `// Auto-namespaced as t('${featureName}.*') by feature-i18n hook
+  files["locales/fr.ts"] = `// Auto-namespaced as t('${featureName}.*') by feature-i18n hook
 export default {
-  ${featureName}: {
+  '${featureName}': {
     name: '${C}',
   },
 };
@@ -167,7 +168,7 @@ export default {
 
   files["locales/en.ts"] = `// Auto-namespaced as t('${featureName}.*') by feature-i18n hook
 export default {
-  ${featureName}: {
+  '${featureName}': {
     name: '${C}',
   },
 };
@@ -176,16 +177,21 @@ export default {
 
 // ── Page (--no-page to skip) ─────────────────────────────────────────────────
 if (flags.withPage) {
-  const storeImport = flags.withStore ? `\nconst store = use${C}Store();` : ""
+  const emptyImport = flags.withComponent
+    ? `\nimport F${C}Empty from '../components/Empty.vue';`
+    : ""
+  const emptyState = flags.withComponent
+    ? `<F${C}Empty v-else-if="!items.length" />`
+    : `<div v-else-if="!items.length">No ${featureName} items found.</div>`
 
   const i18nSetup = flags.withI18n ? `\nconst { t } = useI18n();` : ""
 
   const titleLine = flags.withI18n ? `t('${featureName}.name')` : `'${C}'`
 
   files["pages/index.vue"] = `<script setup lang="ts">
-import type { ${C} } from '~/features/${featureName}/types';
+import { use${C} } from '../composables/use${C}';${emptyImport}
 
-const { items, loading, error, fetchItems } = use${C}();${storeImport}${i18nSetup}
+const { items, loading, error, fetchItems } = use${C}();${i18nSetup}
 
 onMounted(() => fetchItems());
 </script>
@@ -196,7 +202,7 @@ onMounted(() => fetchItems());
 
     <div v-if="loading">Loading...</div>
     <div v-else-if="error">{{ error }}</div>
-    <f-${featureName}-empty v-else-if="!items.length" />
+    ${emptyState}
 
     <div v-else class="list">
       <!-- TODO: render items -->
@@ -255,14 +261,21 @@ try {
     console.info("  (no pages created)")
   }
 
-  console.info("\nAuto-imports (no import statement needed):")
-  console.info(`  use${C}()         composable`)
-  if (flags.withStore) console.info(`  use${C}Store()    store`)
-  if (flags.withComponent) console.info(`  <f-${featureName}-empty />  component`)
-  if (flags.withI18n) console.info(`  t('${featureName}.*')       i18n keys`)
+  console.info("\nImport within the feature:")
+  console.info(`  import { use${C} } from '../composables/use${C}'`)
+  if (flags.withStore) {
+    console.info(`  import { use${C}Store } from '../stores/${featureName}.store'`)
+  }
+  if (flags.withComponent) console.info(`  import F${C}Empty from '../components/Empty.vue'`)
+  console.info(`  import type { ${C} } from '../types'`)
 
-  console.info("\nExplicit import required:")
-  console.info(`  import type { ${C} } from '~/features/${featureName}/types'`)
+  console.info("\nFrom outside the feature:")
+  console.info(`  export it in index.ts, then import from '~/features/${featureName}'`)
+
+  if (flags.withI18n) {
+    console.info("\nAuto-namespaced i18n keys:")
+    console.info(`  t('${featureName}.*')`)
+  }
   console.info("")
 } catch (err) {
   console.error("Error occurred:", err.message)
