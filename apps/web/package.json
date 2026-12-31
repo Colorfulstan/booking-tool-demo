@@ -37,6 +37,7 @@
     "eslint": "^10.13.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-boundaries": "^7.4.5",
+    "pathe": "^2.0.3",
     "prettier": "catalog:",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.13"
